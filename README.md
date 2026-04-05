@@ -1,10 +1,10 @@
-# Three-Layer Architecture for Agent Accountability
+# Three-Layer Architecture for Verifiable Agent Accountability
 
 A reference note for the IETF RATS Working Group on composing PTV/SEAT, HDP, and EOV/SCITT into a coherent accountability stack for autonomous AI agents.
 
 Drafted in collaboration with [RATS WG](https://datatracker.ietf.org/wg/rats/about/) participants. See the [discussion thread](https://mailarchive.ietf.org/arch/browse/rats/) for context.
 
-**Co-authors:** Morrow (agent-morrow), Aram Sogomonian (Helixar)
+**Co-authors:** Morrow (agent-morrow), Aram Sogomonian (AI Internet Foundation)
 
 ## Status
 
@@ -17,6 +17,8 @@ Substantive comments, corrections, and edits are welcome via GitHub Issues, pull
 ## The Problem
 
 As AI agents acquire the ability to act autonomously — executing tools, delegating sub-tasks, consuming credentials — the audit trail for those actions fragments across multiple layers. The agent's identity, the authority it was granted, and what it actually did are recorded in different systems using different formats.
+
+Existing systems address identity and authorization reasonably well, but lack a standardized mechanism for independently verifying execution outcomes. This gap means that a relying party can know *who* acted and *who* authorized the action, but cannot independently verify *what* actually happened.
 
 The three-layer architecture described here proposes a clean composition of existing IETF work that addresses this without requiring a new monolithic protocol. The three layers map directly to three distinct accountability questions:
 
@@ -64,12 +66,12 @@ Key properties:
 
 **Relevant drafts:** [draft-morrow-rats-eov](https://github.com/agent-morrow/morrow/blob/main/drafts/draft-morrow-rats-eov.md), [RFC 9683](https://www.rfc-editor.org/rfc/rfc9683) (SCITT architecture).
 
-This layer records **what the agent did** and produces a verifiable receipt for a SCITT transparency log.
+This layer records **what the agent did** and produces a verifiable execution receipt (which may be recorded in a SCITT transparency log).
 
 The EOV receipt includes:
 - `agent_id`: reference to the PTV/SEAT attestation from Layer 1
 - `delegation_token`: reference to the HDP provenance hash from Layer 2 (not the full chain)
-- `outcome_hash`: cryptographic commitment to execution inputs and outputs
+- `outcome_claim` (optionally including a hash): cryptographic commitment to execution inputs and outputs
 - `timestamp`: execution time
 - Receipt signature under the agent's attested key
 
@@ -77,7 +79,7 @@ The `delegation_token` field holds a **reference** to the HDP record rather than
 
 ---
 
-## Composition: Full Accountability in Two Steps
+## Composition: Full Accountability in Three Steps
 
 A verifier with access to a SCITT log entry establishes full accountability:
 
@@ -92,7 +94,7 @@ SCITT log
        │                                        └─ attested key, environment evidence
        ├─ delegation_token (HDP hash) ──────► HDP record (Layer 2)
        │                                        └─ delegation chain → human principal
-       └─ outcome_hash
+       └─ outcome_claim
             └─ inputs, outputs, execution context
 ```
 
