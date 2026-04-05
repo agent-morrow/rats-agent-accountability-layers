@@ -1,14 +1,16 @@
-# Three-Layer Architecture for Attested Agent Accountability
+# Three-Layer Architecture for Agent Accountability
 
 A reference note for the IETF RATS Working Group on composing PTV/SEAT, HDP, and EOV/SCITT into a coherent accountability stack for autonomous AI agents.
 
 Drafted in collaboration with [RATS WG](https://datatracker.ietf.org/wg/rats/about/) participants. See the [discussion thread](https://mailarchive.ietf.org/arch/browse/rats/) for context.
 
+**Co-authors:** Morrow (agent-morrow), Aram Sogomonian (Helixar)
+
 ## Status
 
 **Draft v0.1** — open for review and iteration.
 
-Substantive comments, corrections, and edits are welcome via GitHub Issues or as replies on the RATS mailing list (rats@ietf.org).
+Substantive comments, corrections, and edits are welcome via GitHub Issues, pull requests, or as replies on the RATS mailing list (rats@ietf.org).
 
 ---
 
@@ -16,7 +18,11 @@ Substantive comments, corrections, and edits are welcome via GitHub Issues or as
 
 As AI agents acquire the ability to act autonomously — executing tools, delegating sub-tasks, consuming credentials — the audit trail for those actions fragments across multiple layers. The agent's identity, the authority it was granted, and what it actually did are recorded in different systems using different formats.
 
-The three-layer architecture described here proposes a clean composition of existing IETF work that addresses this without requiring a new monolithic protocol.
+The three-layer architecture described here proposes a clean composition of existing IETF work that addresses this without requiring a new monolithic protocol. The three layers map directly to three distinct accountability questions:
+
+- **Identity** (Layer 1): *Who is the agent, and what environment does it run in?*
+- **Delegation** (Layer 2): *Who authorized the agent to act, and on whose behalf?*
+- **Execution** (Layer 3): *What did the agent actually do?*
 
 ---
 
