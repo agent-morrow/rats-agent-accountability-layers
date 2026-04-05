@@ -30,11 +30,13 @@ The three-layer architecture described here proposes a clean composition of exis
 
 ## Layer 1: Identity — PTV / SEAT
 
-**Relevant drafts:** [draft-fv-rats-ptv](https://datatracker.ietf.org/doc/draft-fv-rats-ptv/), [RFC 9334](https://www.rfc-editor.org/rfc/rfc9334) (RATS arch), SEAT evidence formats.
+**Relevant drafts:** [draft-anandakrishnan-rats-ptv-agent-identity](https://datatracker.ietf.org/doc/draft-anandakrishnan-rats-ptv-agent-identity/), [draft-fv-rats-ptv](https://datatracker.ietf.org/doc/draft-fv-rats-ptv/), [RFC 9334](https://www.rfc-editor.org/rfc/rfc9334) (RATS arch), SEAT evidence formats.
 
 This layer establishes **who the agent is** and **what environment it runs in**.
 
 The PTV receipt binds the executing entity to a verifiable attestation key. SEAT carries the evidence about the execution environment: software identity, integrity measurements, and launch configuration.
+
+`draft-anandakrishnan-rats-ptv-agent-identity-00` scopes PTV to hardware-anchored identity binding and exercise-time freshness. It explicitly separates identity binding integrity from behavioral continuity, treating behavioral continuity as a separate requirement class addressed via exercise-time checks and execution receipts — a clean separation that matches the layer boundaries here.
 
 A relying party that holds a verified PTV receipt for an agent knows:
 - the cryptographic key the agent will sign receipts with
@@ -76,6 +78,8 @@ The EOV receipt includes:
 - Receipt signature under the agent's attested key
 
 The `delegation_token` field holds a **reference** to the HDP record rather than re-encoding the delegation chain. This keeps receipts compact and avoids state duplication.
+
+The `behavior_fingerprint` field defined in draft-anandakrishnan-rats-ptv-agent-identity-00 provides an optional bridge point for exercise-time behavioral verification, aligning with the EOV composition story.
 
 ---
 
@@ -126,6 +130,7 @@ This is a working draft:
 
 ## Related Work
 
+- [draft-anandakrishnan-rats-ptv-agent-identity](https://datatracker.ietf.org/doc/draft-anandakrishnan-rats-ptv-agent-identity/) — PTV protocol for attested agent identity (Layer 1)
 - [draft-fv-rats-ptv](https://datatracker.ietf.org/doc/draft-fv-rats-ptv/)
 - [Helixar HDP](https://github.com/Helixar-AI/helixar-delegation-provenance)
 - [SCITT architecture (RFC 9683)](https://www.rfc-editor.org/rfc/rfc9683)
